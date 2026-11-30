@@ -40,6 +40,7 @@ El código ya está; el vídeo sale pronto.
 | Access token y refresh token: dónde va cada uno | [`refresh-token-donde-va`](refresh-token-donde-va) | Node |
 | async y await | [`async-await-desde-cero`](async-await-desde-cero) | Node |
 | SSR: cuándo usarlo (vídeo 87) | [`ssr-csr-o-ssg`](ssr-csr-o-ssg) | Node |
+| Entrar sin login: el usuario anónimo (vídeo 88) | [`entrar-sin-login-usuario-anonimo`](entrar-sin-login-usuario-anonimo) | Node y Docker |
 | Los comentarios de tu IA (vídeo 89) | [`comentarios-que-mienten`](comentarios-que-mienten) | Node |
 | Tests de mutación | [`tests-de-mutacion`](tests-de-mutacion) | Node |
 | Front, back y base de datos | [`front-back-y-base-de-datos`](front-back-y-base-de-datos) | Node |

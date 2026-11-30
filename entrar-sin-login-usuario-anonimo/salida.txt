@@ -1,0 +1,55 @@
+
+== 1 · Abres la app por primera vez: cuenta anónima ==
+id del usuario: 91137bd6-7e0e-4230-b7c9-4ee5ea483ba1
+correo: (ninguno)
+token → {"sub":"91137bd6-7e0e-4230-b7c9-4ee5ea483ba1","role":"authenticated","is_anonymous":true}
+insert perfiles → [{"id":"91137bd6-7e0e-4230-b7c9-4ee5ea483ba1","nombre":"Marc"}]
+
+== 2 · Otro móvil intenta cambiar y borrar ese perfil ==
+id del otro móvil: a4d07279-88d6-434c-bca7-a1d4621cdac5
+update perfiles where id = A → []  (0 filas)
+delete perfiles where id = A → [] (0 filas)
+el perfil de A sigue: [{"nombre":"Marc"}]
+
+== 3 · Borras la app sin vincular: el token se va con ella ==
+antes de borrar, id: 9dfbacb2-1791-4f66-ba5f-08d9aee7d43b
+al reinstalar, id: 1c6c7b2a-ae38-4ff4-a681-a1468ca40fdb (otro usuario)
+sus datos: []
+
+== 4 · Vincular un correo: el mismo usuario, ahora con correo ==
+id: 91137bd6-7e0e-4230-b7c9-4ee5ea483ba1 (el mismo)
+correo: marc@ejemplo.com · is_anonymous: false   # correo de mentira (secretos: permitido)
+desde otro móvil con el correo → id: 91137bd6-7e0e-4230-b7c9-4ee5ea483ba1 (el mismo) · perfil: [{"nombre":"Marc"}]
+
+== 5 · Un bot crea cuentas sin rellenar nada ==
+cuenta 1: ✓ 50769e94-f1f9-4fb8-a539-61a3009f1511
+cuenta 2: ✓ c777d882-b98e-46b8-9326-a746b859895b
+cuenta 3: ✓ 14944552-b3cb-4b11-83e0-5d81b2e34c76
+cuenta 10: ✓ a512811c-2210-4e73-88cd-efd634bb1b8a
+cuenta 20: ✓ f1609d05-0d69-4b32-affe-a52da784a642
+cuenta 30: ✓ b9ee8e33-1a6f-45e8-bc07-0b403a8e1020
+cuenta 40: ✓ 48b253dc-8504-417c-9568-e9a8e3e22a05
+cuenta 50: ✓ 6aaed265-db30-47a4-92bf-3e44d8852527
+cuenta 60: ✓ b67df685-1d4a-41c1-8570-7b53d59fd6b0
+cuenta 70: ✓ 2c99cca5-2b50-40b8-975e-4bd2242575f2
+cuenta 80: ✓ 2520900f-2b4c-47b9-b259-0a26c8bc8c3c
+cuenta 90: ✓ 9c49bcae-9c64-4186-93cb-c3f6a8f26b5d
+cuenta 100: ✓ 9591da7d-60ee-4a86-b4a4-0053865d94ac
+cuenta 110: ✓ b04210dc-305b-47e8-9cf4-1f7fb5ce69c3
+cuenta 120: ✓ e6b4e50f-d8fc-4b5b-94db-4bf37f837a49
+cuenta 130: ✓ 7c6adf5e-0748-48cc-a862-a48b666eafb4
+cuenta 140: ✓ ec9d05e2-7d12-47e4-83cd-5daab6a5f24f
+cuenta 150: ✓ c9c9da02-31b1-4ec3-bcb3-b6b0ac8725da
+cuenta 160: ✓ 370034bd-4ade-4146-97ce-248bf9f69895
+cuenta 170: ✓ e0539b39-d4dc-4ba6-8470-d6174b9571fa
+cuenta 180: ✓ 5737d97b-0277-4536-9153-604a83edffbd
+cuenta 190: ✓ 8598ec6f-2842-48e5-a111-ee61157ccda4
+cuenta 200: ✓ 73c306cf-7f19-4790-a0df-b4cffa141640
+
+== 6 · La parte que cuesta dinero, con límite por usuario ==
+petición 1: ✓ resumen de 55 caracteres
+petición 2: ✓ resumen de 55 caracteres
+petición 3: ✓ resumen de 55 caracteres
+petición 99: ✓ resumen de 55 caracteres
+petición 100: ✓ resumen de 55 caracteres
+petición 101: ✗ Límite de peticiones: 100 por hora

@@ -1,0 +1,7 @@
+{
+  "name": "entrar-sin-login-usuario-anonimo",
+  "private": true,
+  "type": "module",
+  "scripts": { "demo": "node demo.mjs" },
+  "dependencies": { "@supabase/supabase-js": "^2.86.0" }
+}
