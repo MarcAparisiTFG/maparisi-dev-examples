@@ -12,7 +12,7 @@ const visibilidades = [
   { value: "internal", label: "Internal" },
   { value: "public", label: "Public" },
 ]
-const nombres = ["Ada Okafor", "Ben Carter", "Chloé Martin", "Daniel Kim", "Elena Rossi", "Farah Haddad", "Priya Shah", "Quinn Murphy", "Tom Becker", "Wen Li"]
+const nombres = ["Ada Okafor", "Ben Carter", "Chloé Martin", "Daniel Kim", "Elena Rossi", "Farah Haddad", "Marc", "Quinn Murphy", "Tom Becker", "Wen Li"]
 
 export function Ajustes() {
   const [ajustes, setAjustes] = useState({

@@ -15,8 +15,8 @@ Aquí está la misma tarea hecha de las dos formas en una pantalla de ajustes pe
 Necesitas Node 20 o superior y Google Chrome. Sale esto:
 
 ```text
-A clics (tipo Playwright):  11 llamadas, 9674 caracteres leídos
-Con el puente (act):         2 llamadas, 3245 caracteres leídos
+A clics (tipo Playwright):  11 llamadas, 9584 caracteres leídos
+Con el puente (act):         2 llamadas, 3221 caracteres leídos
 
 Lo que devuelve act, paso a paso (solo lo que ha cambiado):
   1. Project name: "Atlas"

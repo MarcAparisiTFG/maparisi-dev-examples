@@ -7,7 +7,7 @@
 import { chromium } from "playwright-core"
 import { createServer } from "vite"
 
-const tarea = "Project name → Atlas, Visibility → Internal, Priya Shah → admin, quitar a Tom Becker y guardar"
+const tarea = "Project name → Atlas, Visibility → Internal, Marc → admin, quitar a Tom Becker y guardar"
 
 const servidor = await createServer({ server: { port: 5491, strictPort: true } })
 await servidor.listen()
@@ -47,7 +47,7 @@ async function abrir(params = "") {
   await clic(page.getByRole("combobox", { name: "Visibility" }))
   await clic(page.getByRole("option", { name: "Internal" }))
   await clic(page.getByRole("tab", { name: "Members" }))
-  await clic(page.getByRole("button", { name: "Actions for Priya Shah" }))
+  await clic(page.getByRole("button", { name: "Actions for Marc" }))
   await clic(page.getByRole("menuitem", { name: "Make admin" }))
   await clic(page.getByRole("button", { name: "Actions for Tom Becker" }))
   await clic(page.getByRole("menuitem", { name: "Remove" }))
@@ -70,7 +70,7 @@ async function abrir(params = "") {
       steps: [
         { ref: "Project name", action: "setValue", args: ["Atlas"] },
         { ref: "Visibility", action: "setValue", args: ["Internal"] },
-        { ref: "Actions for Priya Shah", action: "press", args: ["Make admin"] },
+        { ref: "Actions for Marc", action: "press", args: ["Make admin"] },
         { ref: "Actions for Tom Becker", action: "press", args: ["Remove"] },
         { ref: "Remove Tom Becker?", action: "press", args: ["Remove"] },
         { ref: "Save settings", action: "press" },
