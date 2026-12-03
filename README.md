@@ -33,6 +33,7 @@ El código ya está; el vídeo sale pronto.
 
 | Tema | Carpeta | Necesitas |
 | --- | --- | --- |
+| UI SDK: la librería de componentes que un agente sabe usar (vídeo 90) | [`ui-sdk-agentes-menos-tokens`](ui-sdk-agentes-menos-tokens) | Node y Chrome |
 | Qué es un hashmap (vídeo 86) | [`que-es-un-hashmap`](que-es-un-hashmap) | Node |
 | Cómo funciona un adblocker | [`como-funciona-un-bloqueador-de-anuncios`](como-funciona-un-bloqueador-de-anuncios) | Node y Chrome |
 | Micro frontends: qué son y cuándo usarlos | [`microfrontends-valen-la-pena`](microfrontends-valen-la-pena) | Node y Chrome |
