@@ -1,0 +1,218 @@
+{
+  "fecha": "2026-12-05",
+  "versiones": {
+    "node": "v24.18.0",
+    "chrome": "Chrome/158.0.8127.89",
+    "react": "19.3.1",
+    "react-query": "5.108.4"
+  },
+  "espera_ms_de_la_api": 300,
+  "aMano": {
+    "alAbrir": {
+      "peticiones": {
+        "GET": 2,
+        "PATCH": 0,
+        "porRol": {
+          "admin": 1,
+          "todos": 1
+        }
+      },
+      "avisosDeCargando": 2,
+      "seVe": {
+        "administradores": "Administradores: Ana, Luis",
+        "lista": [
+          "Ana",
+          "Luis",
+          "Marta",
+          "Pau",
+          "Noa"
+        ]
+      }
+    },
+    "filtroNuevo": {
+      "filtro": "editor",
+      "peticiones": {
+        "GET": 1,
+        "PATCH": 0,
+        "porRol": {
+          "editor": 1
+        }
+      },
+      "avisosDeCargando": 1,
+      "seVe": {
+        "administradores": "Administradores: Ana, Luis",
+        "lista": [
+          "Marta",
+          "Pau",
+          "Noa"
+        ]
+      }
+    },
+    "filtroQueYaTieneOtroComponente": {
+      "filtro": "admin",
+      "peticiones": {
+        "GET": 1,
+        "PATCH": 0,
+        "porRol": {
+          "admin": 1
+        }
+      },
+      "avisosDeCargando": 1
+    },
+    "trasEditar": {
+      "peticiones": {
+        "GET": 1,
+        "PATCH": 1,
+        "porRol": {
+          "todos": 1
+        }
+      },
+      "avisosDeCargando": 1,
+      "seVe": {
+        "administradores": "Administradores: Ana, Luis",
+        "lista": [
+          "Ana María",
+          "Luis",
+          "Marta",
+          "Pau",
+          "Noa"
+        ]
+      }
+    },
+    "alVolverALaPantalla": {
+      "peticiones": {
+        "GET": 2,
+        "PATCH": 0,
+        "porRol": {
+          "admin": 1,
+          "todos": 1
+        }
+      },
+      "avisosDeCargando": 2
+    },
+    "siLaApiFalla": {
+      "peticiones": {
+        "GET": 2,
+        "PATCH": 0,
+        "porRol": {
+          "admin": 1,
+          "todos": 1
+        }
+      },
+      "segundosHastaVerElError": 0.3,
+      "seVe": [
+        "No se han podido cargar los usuarios",
+        "No se han podido cargar los usuarios"
+      ]
+    }
+  },
+  "reactQuery": {
+    "alAbrir": {
+      "peticiones": {
+        "GET": 2,
+        "PATCH": 0,
+        "porRol": {
+          "admin": 1,
+          "todos": 1
+        }
+      },
+      "avisosDeCargando": 2,
+      "seVe": {
+        "administradores": "Administradores: Ana, Luis",
+        "lista": [
+          "Ana",
+          "Luis",
+          "Marta",
+          "Pau",
+          "Noa"
+        ]
+      }
+    },
+    "filtroNuevo": {
+      "filtro": "editor",
+      "peticiones": {
+        "GET": 1,
+        "PATCH": 0,
+        "porRol": {
+          "editor": 1
+        }
+      },
+      "avisosDeCargando": 1,
+      "seVe": {
+        "administradores": "Administradores: Ana, Luis",
+        "lista": [
+          "Marta",
+          "Pau",
+          "Noa"
+        ]
+      }
+    },
+    "filtroQueYaTieneOtroComponente": {
+      "filtro": "admin",
+      "peticiones": {
+        "GET": 1,
+        "PATCH": 0,
+        "porRol": {
+          "admin": 1
+        }
+      },
+      "avisosDeCargando": 0
+    },
+    "trasEditar": {
+      "peticiones": {
+        "GET": 2,
+        "PATCH": 1,
+        "porRol": {
+          "admin": 1,
+          "todos": 1
+        }
+      },
+      "avisosDeCargando": 0,
+      "seVe": {
+        "administradores": "Administradores: Ana María, Luis",
+        "lista": [
+          "Ana María",
+          "Luis",
+          "Marta",
+          "Pau",
+          "Noa"
+        ]
+      },
+      "claveSinUsar": {
+        "clave": "['usuarios', { rol: 'editor' }]",
+        "marcadaComoInvalida": true
+      },
+      "clavesEnLaCache": [
+        "[\"usuarios\",{\"rol\":\"admin\"}]",
+        "[\"usuarios\",{\"rol\":\"todos\"}]",
+        "[\"usuarios\",{\"rol\":\"editor\"}]"
+      ]
+    },
+    "alVolverALaPantalla": {
+      "peticiones": {
+        "GET": 2,
+        "PATCH": 0,
+        "porRol": {
+          "admin": 1,
+          "todos": 1
+        }
+      },
+      "avisosDeCargando": 0
+    },
+    "siLaApiFalla": {
+      "peticiones": {
+        "GET": 8,
+        "PATCH": 0,
+        "porRol": {
+          "admin": 4,
+          "todos": 4
+        }
+      },
+      "segundosHastaVerElError": 8.2,
+      "seVe": [
+        "No se han podido cargar los usuarios",
+        "No se han podido cargar los usuarios"
+      ]
+    }
+  }
+}
