@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taller de Claude Code</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1f1d1a;
+      --muted: #6b655c;
+      --line: #e6e0d6;
+      --accent: #c2562f;
+      --accent-text: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161514;
+        --card: #211f1d;
+        --text: #f1ede6;
+        --muted: #a59e93;
+        --line: #35322e;
+        --accent: #e0754d;
+        --accent-text: #1a0f0a;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Portada */
+    .portada {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 48px 24px 120px;
+      color: #fff;
+      /* Sustituye palma.jpg por la foto de Palma que quieras usar */
+      background:
+        linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,.15)),
+        url("palma.jpg") center / cover no-repeat,
+        #3a4a5a;
+    }
+    .portada-contenido {
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .portada h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .portada p {
+      margin: 0;
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      opacity: .92;
+    }
+
+    /* Tarjeta */
+    main {
+      padding: 0 16px 64px;
+    }
+    .tarjeta {
+      max-width: 720px;
+      margin: -72px auto 0;
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.12);
+    }
+    .tarjeta h2 {
+      margin: 0 0 20px;
+      font-size: 1.25rem;
+    }
+
+    .sesiones {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+    }
+    .sesiones li {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+    .sesiones li:last-child { border-bottom: 1px solid var(--line); }
+    .fecha {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .tema { font-weight: 600; }
+
+    .datos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin: 0 0 28px;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+    }
+    .datos strong { color: var(--text); font-weight: 600; }
+
+    .boton {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 999px;
+      transition: filter .15s;
+    }
+    .boton:hover { filter: brightness(1.08); }
+    .boton:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+    @media (max-width: 520px) {
+      .tarjeta { padding: 24px 20px; }
+      .sesiones li { grid-template-columns: 1fr; gap: 2px; }
+      .boton { display: block; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="portada">
+    <div class="portada-contenido">
+      <h1>Taller de Claude Code</h1>
+      <p>Tres tardes para aprender a programar con Claude Code, en Palma.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="tarjeta" aria-labelledby="sesiones-titulo">
+      <h2 id="sesiones-titulo">Sesiones</h2>
+
+      <ul class="sesiones">
+        <li>
+          <span class="fecha">13 de enero de 2027</span>
+          <span class="tema">Primeros pasos</span>
+        </li>
+        <li>
+          <span class="fecha">20 de enero de 2027</span>
+          <span class="tema">Skills y hooks</span>
+        </li>
+        <li>
+          <span class="fecha">27 de enero de 2027</span>
+          <span class="tema">Un proyecto de principio a fin</span>
+        </li>
+      </ul>
+
+      <ul class="datos">
+        <li><strong>18:00 – 20:00</strong></li>
+        <li><strong>Palma</strong></li>
+        <li><strong>12</strong> plazas</li>
+        <li><strong>90 €</strong></li>
+      </ul>
+
+      <!-- Cambia "#" por el enlace o correo de inscripción -->
+      <a class="boton" href="#">Apuntarme</a>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller de Claude Code en Palma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noche: #141a2e;       /* cielo nocturno de la foto */
+    --noche-2: #1e2640;
+    --mares: #e7c79a;       /* piedra de marès iluminada */
+    --foco: #f0b44c;        /* luz de los focos */
+    --papel: #fbfaf7;
+    --tinta: #1a2033;
+    --gris: #5d6378;
+    --linea: #e3dfd6;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--noche);
+    color: var(--tinta);
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  /* Portada */
+  .portada {
+    position: relative;
+    min-height: min(88vh, 900px);
+    min-height: min(88svh, 900px);
+    display: flex;
+    align-items: flex-start;
+    padding: clamp(3rem, 10vh, 7rem) 1rem 10rem;
+    background:
+      linear-gradient(180deg, rgba(20,26,46,0) 45%, rgba(20,26,46,.6) 80%, var(--noche) 100%),
+      linear-gradient(100deg, rgba(10,12,22,.8) 0%, rgba(10,12,22,.45) 40%, rgba(10,12,22,0) 65%),
+      url("https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Catedral_de_Mallorca.jpg/1920px-Catedral_de_Mallorca.jpg") 70% 30% / cover no-repeat;
+    color: var(--papel);
+  }
+  .portada-inner {
+    width: 100%;
+    max-width: 68rem;
+    margin: 0 auto;
+  }
+  h1 {
+    margin: 0;
+    font-family: "Big Shoulders Display", Impact, sans-serif;
+    font-weight: 800;
+    font-size: clamp(4rem, 13vw, 9.5rem);
+    line-height: .86;
+    letter-spacing: -.01em;
+    max-width: 7ch;
+    color: var(--papel);
+    text-shadow: 0 2px 30px rgba(0,0,0,.35);
+  }
+  .portada p {
+    margin: 1.5rem 0 0;
+    max-width: 26rem;
+    font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+    line-height: 1.4;
+    color: var(--mares);
+  }
+
+  /* Tarjeta */
+  main {
+    padding: 0 1rem 5rem;
+  }
+  .tarjeta {
+    position: relative;
+    max-width: 68rem;
+    margin: -7rem auto 0;
+    background: var(--papel);
+    border-radius: 6px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.55);
+  }
+
+  .sesiones {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+  .sesiones h2,
+  .datos h2 {
+    margin: 0 0 1.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--gris);
+  }
+  .sesiones ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sesiones li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding: 0 0 1.75rem;
+  }
+  .sesiones li:last-child { padding-bottom: 0; }
+  .sesiones li + li { border-top: 1px solid var(--linea); padding-top: 1.75rem; }
+  .fecha {
+    font-family: "Big Shoulders Display", Impact, sans-serif;
+    font-weight: 700;
+    line-height: .9;
+    color: var(--tinta);
+  }
+  .fecha .dia {
+    display: block;
+    font-size: 3.25rem;
+  }
+  .fecha .mes {
+    display: block;
+    font-size: 1.125rem;
+    color: var(--gris);
+  }
+  .tema {
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .datos {
+    background: var(--noche-2);
+    color: var(--papel);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+  }
+  .datos h2 { color: var(--mares); }
+  .datos dl {
+    margin: 0 0 2rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .datos dl div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(231,199,154,.2);
+  }
+  .datos dt { color: rgba(251,250,247,.7); }
+  .datos dd {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.1875rem;
+    text-align: right;
+  }
+  .datos .precio dd {
+    font-family: "Big Shoulders Display", Impact, sans-serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--foco);
+  }
+
+  .boton {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+    padding: 1.05rem 1.5rem;
+    border-radius: 4px;
+    background: var(--foco);
+    color: var(--noche);
+    font-weight: 600;
+    font-size: 1.125rem;
+    text-decoration: none;
+    transition: background-color .15s ease;
+  }
+  .boton:hover { background: #f6c66d; }
+  .boton:focus-visible {
+    outline: 3px solid var(--papel);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 760px) {
+    .portada { min-height: 78svh; padding-bottom: 8rem; background-position: 0 0, 0 0, 72% 30%; }
+    .tarjeta { grid-template-columns: 1fr; margin-top: -5rem; }
+    .sesiones li { grid-template-columns: 5rem 1fr; gap: 1rem; }
+    .fecha .dia { font-size: 2.75rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boton { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="portada-inner">
+    <h1>Taller de Claude Code</h1>
+    <p>Tres tardes en Palma para aprender a programar con Claude Code.</p>
+  </div>
+</header>
+
+<main>
+  <section class="tarjeta" aria-label="Sesiones e inscripción">
+    <div class="sesiones">
+      <h2>Las tres sesiones</h2>
+      <ol>
+        <li>
+          <time class="fecha" datetime="2027-01-13"><span class="dia">13</span><span class="mes">enero 2027</span></time>
+          <span class="tema">Primeros pasos</span>
+        </li>
+        <li>
+          <time class="fecha" datetime="2027-01-20"><span class="dia">20</span><span class="mes">enero 2027</span></time>
+          <span class="tema">Skills y hooks</span>
+        </li>
+        <li>
+          <time class="fecha" datetime="2027-01-27"><span class="dia">27</span><span class="mes">enero 2027</span></time>
+          <span class="tema">Un proyecto de principio a fin</span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="datos">
+      <h2>Información</h2>
+      <dl>
+        <div><dt>Horario</dt><dd>18:00 a 20:00</dd></div>
+        <div><dt>Lugar</dt><dd>Palma</dd></div>
+        <div><dt>Plazas</dt><dd>12</dd></div>
+        <div class="precio"><dt>Precio</dt><dd>90 €</dd></div>
+      </dl>
+      <a class="boton" href="#">Apuntarme</a>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

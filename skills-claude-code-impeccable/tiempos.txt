@@ -1,0 +1,5 @@
+2-impeccable 25s
+0-sin-skills 30s
+1-frontend-design 94s
+4-ui-ux-pro-max 127s
+3-taste-skill 142s
