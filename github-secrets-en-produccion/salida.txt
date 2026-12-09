@@ -1,0 +1,13 @@
+$ node servidor.js        # en local, con .env
+STRIPE_KEY cargada: sk_test_…
+$ node servidor.js        # sin .env ni variable
+Falta STRIPE_KEY
+$ STRIPE_KEY=sk_live_desde_el_servidor node servidor.js   # como en producción
+STRIPE_KEY cargada: sk_live_…
+$ git check-ignore -v .env
+.gitignore:1:.env	.env
+$ grep -rn "sk_" --include="*.js" .
+antes.js:2:const stripe = require('stripe')('sk_test_EJEMPLO_no_es_una_clave_real');
+$ export STRIPE_KEY=sk_live_desde_el_servidor
+$ node servidor.js
+STRIPE_KEY cargada: sk_live_…

@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tienda
+spec:
+  selector:
+    matchLabels: {app: tienda}
+  template:
+    metadata:
+      labels: {app: tienda}
+    spec:
+      containers:
+        - name: tienda
+          image: tienda:1.0
+          env:
+            - name: STRIPE_KEY
+              valueFrom:
+                secretKeyRef: {name: tienda, key: STRIPE_KEY}
