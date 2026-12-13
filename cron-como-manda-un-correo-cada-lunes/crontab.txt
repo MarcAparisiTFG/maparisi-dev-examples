@@ -1,0 +1,2 @@
+# m h dom mon dow  comando
+0 9 * * 1 node /srv/tienda/resumen-semanal.js

@@ -33,6 +33,7 @@ El código ya está; el vídeo sale pronto.
 
 | Tema | Carpeta | Necesitas |
 | --- | --- | --- |
+| Cron: un correo cada lunes a las 9 (vídeo 97) | [`cron-como-manda-un-correo-cada-lunes`](cron-como-manda-un-correo-cada-lunes) | Node |
 | GitHub Secrets: las claves en producción (vídeo 96) | [`github-secrets-en-produccion`](github-secrets-en-produccion) | Node |
 | XSS: el comentario que ejecuta código (vídeo 94) | [`xss-el-comentario-que-ejecuta-codigo`](xss-el-comentario-que-ejecuta-codigo) | Node |
 | La misma web con 4 skills de diseño de Claude Code (vídeo 93) | [`skills-claude-code-impeccable`](skills-claude-code-impeccable) | Python 3 (Claude Code para repetirlo) |

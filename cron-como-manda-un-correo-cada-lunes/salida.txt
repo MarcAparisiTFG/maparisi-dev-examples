@@ -1,0 +1,16 @@
+$ node proximas.js "0 9 * * 1"
+UTC lun, 14 dic, 09:00  →  Madrid lun, 14 dic, 10:00
+UTC lun, 21 dic, 09:00  →  Madrid lun, 21 dic, 10:00
+UTC lun, 28 dic, 09:00  →  Madrid lun, 28 dic, 10:00
+$ node proximas.js "0 9 * * 1"
+UTC lun, 29 jun, 09:00  →  Madrid lun, 29 jun, 11:00
+$ node proximas.js "*/5 * * * *"
+UTC lun, 14 dic, 00:00  →  Madrid lun, 14 dic, 01:00
+UTC lun, 14 dic, 00:05  →  Madrid lun, 14 dic, 01:05
+UTC lun, 14 dic, 00:10  →  Madrid lun, 14 dic, 01:10
+$ node proximas.js "0 0 1 * *"
+UTC vie, 1 ene, 00:00  →  Madrid vie, 1 ene, 01:00
+UTC lun, 1 feb, 00:00  →  Madrid lun, 1 feb, 01:00
+$ node resumen-semanal.js 2026-12-14 servidor-1 & node resumen-semanal.js 2026-12-14 servidor-2
+[servidor-2] Correo enviado: 816 €
+[servidor-1] Ya se mandó: no hago nada

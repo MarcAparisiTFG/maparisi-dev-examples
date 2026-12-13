@@ -1,0 +1,10 @@
+name: Resumen semanal
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+jobs:
+  resumen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node resumen-semanal.js
