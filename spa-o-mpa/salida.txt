@@ -1,0 +1,22 @@
+== MPA · primera carga de /mpa/zapatillas
+  carga    Document /mpa/zapatillas  727 B
+  carga    Stylesheet /mpa/estilos.css  467 B
+  carga    Other    /favicon.ico  143 B
+== MPA · después del clic en «camisetas»
+URL: /mpa/camisetas
+  Document /mpa/camisetas  731 B
+  Stylesheet /mpa/estilos.css  467 B
+  documentos nuevos: 1
+  buscador: «»
+  título de la lista: camisetas
+== SPA · primera carga de /spa/zapatillas
+  carga    Document /spa/zapatillas  648 B
+  carga    Script   /spa/app.js  992 B
+  carga    Fetch    /api/productos?cat=zapatillas  251 B
+== SPA · después del clic en «camisetas»
+URL: /spa/camisetas
+  Fetch    /api/productos?cat=camisetas  257 B
+  documentos nuevos: 0
+  buscador: «runner»
+  título de la lista: camisetas
+  atrás → /spa/zapatillas · zapatillas

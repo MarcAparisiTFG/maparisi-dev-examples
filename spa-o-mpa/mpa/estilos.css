@@ -1,0 +1,6 @@
+/* Con esta regla, el cambio entre páginas de la MPA sale animado (navegadores con View Transitions entre documentos). */
+@view-transition { navigation: auto; }
+
+body { font-family: system-ui, sans-serif; margin: 0; }
+header { padding: 16px; background: #222; color: #fff; }
+nav a { margin: 12px; }
