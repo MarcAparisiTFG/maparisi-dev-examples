@@ -1,0 +1,44 @@
+^[a-z0-9]+(-?[a-z0-9]+)*$
+✗ cuanto-cuesta-un-software-a-medida-en-mallorca-
+51.9 s
+400  50.60 s  GET /blog?slug=cuanto-cuesta-un-software-a-medida-en-mallorca-
+200  50.60 s  GET /hola
+^[a-z0-9]+(-?[a-z0-9]+)*$
+✓ cuanto-cuesta-un-software-a-medida-en-mallorca
+0.017 ms
+^[a-z0-9]+(-[a-z0-9]+)*$
+✗ cuanto-cuesta-un-software-a-medida-en-mallorca-
+0.023 ms
+400  0.03 s  GET /blog?slug=cuanto-cuesta-un-software-a-medida-en-mallorca-
+200  0.12 s  GET /hola
+
+^[a-z0-9]$
+  ✓ c
+  ✗ cuanto
+
+^[a-z0-9]+$
+  ✓ cuanto
+  ✗ cuanto-cuesta
+
+^[a-z0-9]+-[a-z0-9]+$
+  ✓ cuanto-cuesta
+  ✗ cuanto-cuesta-un-software-a-medida-en-mallorca
+
+^[a-z0-9]+(-[a-z0-9]+)*$
+  ✓ cuanto-cuesta-un-software-a-medida-en-mallorca
+  ✓ cuanto
+  ✗ Cuanto-cuesta
+  ✗ cuanto--cuesta
+  ✗ cuanto-cuesta-
+
+^[a-z0-9]+(-?[a-z0-9]+)*$
+  ✓ cuanto-cuesta
+  ✓ cuanto
+  ✗ Cuanto-cuesta
+  ✗ cuanto--cuesta
+  ✗ cuanto-cuesta-
+
+formas de partirlo con el guion opcional
+  32  cuanto
+  1024  cuanto-cuesta
+  2.147.483.648  cuanto-cuesta-un-software-a-medida-en-mallorca

@@ -33,6 +33,7 @@ El código ya está; el vídeo sale pronto.
 
 | Tema | Carpeta | Necesitas |
 | --- | --- | --- |
+| Regex: cómo se lee y cuándo te cuelga la web (vídeo 100) | [`regex-como-se-lee-y-cuando-se-cuelga`](regex-como-se-lee-y-cuando-se-cuelga) | Node |
 | SPA o MPA: la misma tienda de las dos formas (vídeo 98) | [`spa-o-mpa`](spa-o-mpa) | Node (y Chrome para medir) |
 | Cron: un correo cada lunes a las 9 (vídeo 97) | [`cron-como-manda-un-correo-cada-lunes`](cron-como-manda-un-correo-cada-lunes) | Node |
 | GitHub Secrets: las claves en producción (vídeo 96) | [`github-secrets-en-produccion`](github-secrets-en-produccion) | Node |
