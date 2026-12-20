@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<link rel="icon" href="data:,">
+<title>Empieza tu prueba gratis</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 32px; padding: 32px;
+    background: #fff; color: #14171f; font: 20px/1.4 system-ui, sans-serif; }
+  main { width: min(520px, calc(100vw - 64px)); display: grid; gap: 24px; }
+  h1 { margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+  .dias { font-size: 112px; font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: #0b7a45; }
+  .dias.cero { color: #c22b2b; }
+  form { display: grid; gap: 16px; }
+  label { display: grid; gap: 8px; font-size: 18px; font-weight: 600; }
+  input, select, button { font: inherit; min-height: 60px; border-radius: 12px; padding: 0 18px; }
+  input, select { width: 100%; border: 2px solid #b9bfca; background: #fff; color: inherit; font-size: 24px; }
+  button { border: 0; background: #1d4ed8; color: #fff; font-weight: 700; font-size: 22px; cursor: pointer; }
+  button:hover { background: #1a43b8; }
+  :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+  .aviso { margin: 0; min-height: 28px; font-weight: 600; color: #c22b2b; }
+  .aviso.pide { color: #8a5200; }
+  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; }
+  dt { color: #565e6c; } dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  nav { display: flex; gap: 24px; font-size: 16px; }
+  nav button { min-height: 0; padding: 4px 0; background: none; color: #565e6c; font-size: 16px; font-weight: 500; text-decoration: underline; }
+  nav button:hover { background: none; color: #14171f; }
+</style>
+<main>
+  <h1>Empieza tu prueba gratis</h1>
+  <div class="dias" id="dias" aria-live="polite">7 días</div>
+  <dl id="aparato" hidden>
+    <dt>ID guardado</dt><dd id="id"></dd>
+    <dt>Pantalla</dt><dd id="pantalla"></dd>
+    <dt>Zona horaria</dt><dd id="zona"></dd>
+    <dt>Fuentes</dt><dd id="fuentes"></dd>
+    <dt>Dibujo</dt><dd id="dibujo"></dd>
+    <dt>Huella</dt><dd id="huella"></dd>
+  </dl>
+  <form id="registro">
+    <label id="campo-red" hidden>Red
+      <select name="red">
+        <option value="piso">Wifi · 203.0.113.7</option>
+        <option value="movil">Móvil · 198.51.100.24</option>
+      </select>
+    </label>
+    <label>Correo <input name="email" type="email" autocomplete="off" spellcheck="false" required autofocus></label>
+    <label id="campo-tarjeta" hidden>Tarjeta de prueba
+      <select name="tarjeta">
+        <option value="">Elige una</option>
+        <option value="4242424242424242">Visa ···· 4242</option>
+        <option value="5555555555554444">Mastercard ···· 4444</option>
+      </select>
+    </label>
+    <button>Empezar</button>
+    <p class="aviso" id="aviso" role="status"></p>
+  </form>
+</main>
+<nav>
+  <button id="pasan">Pasan 7 días</button>
+  <button id="reiniciar">Empezar de cero</button>
+</nav>
+<script type="module">
+  import {calcularHuella, idGuardado} from './huella.js';
+  const $ = (id) => document.getElementById(id);
+  const pagina = location.pathname;
+  const formulario = $('registro');
+  const post = (ruta, datos = {}) => fetch(ruta, {method: 'POST', body: JSON.stringify(datos)});
+
+  const {huella, datos} = await calcularHuella();
+  if (pagina === '/dispositivo') {
+    const {id, nuevo} = idGuardado();
+    $('id').textContent = nuevo ? `${id} (nuevo)` : id;
+    for (const clave of ['pantalla', 'zona', 'fuentes', 'dibujo']) $(clave).textContent = datos[clave];
+    $('huella').textContent = huella;
+    $('aparato').hidden = false;
+  }
+  $('campo-red').hidden = !['/ip', '/sumadas'].includes(pagina);
+  $('campo-tarjeta').hidden = pagina !== '/tarjeta';
+
+  let visibles = 7;
+  function pintar(dias) {
+    visibles = dias;
+    $('dias').textContent = `${dias} ${dias === 1 ? 'día' : 'días'}`;
+    $('dias').classList.toggle('cero', dias === 0);
+  }
+  const avisar = (texto, pide = false) => {
+    $('aviso').textContent = texto;
+    $('aviso').classList.toggle('pide', pide);
+  };
+
+  formulario.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+    const res = await post('/api/registro', {pagina, huella, ...Object.fromEntries(new FormData(formulario))});
+    const respuesta = await res.json();
+    if (respuesta.entra) { pintar(respuesta.dias); avisar(''); }
+    else if (respuesta.pideTarjeta) { $('campo-tarjeta').hidden = false; avisar('Añade una tarjeta. No se cobra nada.', true); }
+    else avisar(respuesta.motivo);
+  });
+
+  $('pasan').addEventListener('click', async () => {
+    await post('/api/pasan-7-dias');
+    while (visibles > 0) { pintar(visibles - 1); await new Promise((listo) => setTimeout(listo, 140)); }
+  });
+  $('reiniciar').addEventListener('click', async () => {
+    await post('/api/reiniciar');
+    localStorage.removeItem('id');
+    location.reload();
+  });
+</script>
+</html>

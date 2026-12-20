@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<link rel="icon" href="data:,">
+<title>Usuarios</title>
+<style>
+  body { margin: 0; padding: 48px 32px; background: #fff; color: #14171f; font: 20px/1.4 system-ui, sans-serif; }
+  main { max-width: 1000px; margin: auto; display: grid; gap: 40px; }
+  h1 { margin: 0; font-size: 40px; letter-spacing: -.02em; }
+  .tabla { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 14px 24px 14px 0; border-bottom: 1px solid #d5d9e0; white-space: nowrap; }
+  th { color: #565e6c; font-size: 16px; }
+  pre { margin: 0 0 8px; font: 18px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
+  .resultado { font-size: 28px; font-weight: 700; }
+</style>
+<main>
+  <h1>usuarios</h1>
+  <div class="tabla"><table>
+    <thead><tr><th>email</th><th>ip_registro</th><th>dispositivo</th><th>tarjeta</th><th>prueba</th></tr></thead>
+    <tbody id="filas"></tbody>
+  </table></div>
+  <section>
+    <pre>SELECT COUNT(*) FROM usuarios WHERE email LIKE '%+%@%';</pre>
+    <div class="resultado" id="mas"></div>
+  </section>
+  <section>
+    <pre>SELECT ip_registro, COUNT(*) AS cuentas
+FROM usuarios GROUP BY ip_registro HAVING COUNT(*) > 1 ORDER BY cuentas DESC;</pre>
+    <div class="resultado" id="ips"></div>
+  </section>
+</main>
+<script type="module">
+  const datos = await (await fetch('/api/usuarios')).json();
+  document.getElementById('filas').replaceChildren(...datos.usuarios.map((u) => {
+    const fila = document.createElement('tr');
+    for (const valor of [u.email, u.ip_registro, u.dispositivo ?? '', u.tarjeta ?? '', `${u.dias} días`]) {
+      fila.insertCell().textContent = valor;
+    }
+    return fila;
+  }));
+  document.getElementById('mas').textContent = datos.correosConMas;
+  document.getElementById('ips').textContent =
+    datos.cuentasPorIp.map((f) => `${f.ip_registro}: ${f.cuentas}`).join(' · ') || 'Ninguna IP repetida';
+</script>
+</html>

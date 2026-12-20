@@ -33,6 +33,7 @@ El código ya está; el vídeo sale pronto.
 
 | Tema | Carpeta | Necesitas |
 | --- | --- | --- |
+| Prueba gratis: cómo evitar que se registren otra vez (vídeo 101) | [`prueba-gratis-sin-cuentas-repetidas`](prueba-gratis-sin-cuentas-repetidas) | Node 24 |
 | Regex: cómo se lee y cuándo te cuelga la web (vídeo 100) | [`regex-como-se-lee-y-cuando-se-cuelga`](regex-como-se-lee-y-cuando-se-cuelga) | Node |
 | Normalizar una base de datos: las tres formas normales (vídeo 99) | [`normalizar-una-base-de-datos`](normalizar-una-base-de-datos) | Node 24 |
 | SPA o MPA: la misma tienda de las dos formas (vídeo 98) | [`spa-o-mpa`](spa-o-mpa) | Node (y Chrome para medir) |

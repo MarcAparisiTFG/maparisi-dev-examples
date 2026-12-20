@@ -1,0 +1,36 @@
+
+Solo el correo
+  Ana                                            entra, 7 días
+  Ana, mismo correo                              NO entra: Ese correo ya tiene cuenta
+  Ana, ana+2                                     entra, 7 días
+  Ana, ana+3                                     entra, 7 días
+
+Barrera 1: la IP
+  Ana, wifi del piso                             entra, 7 días
+  Marta, wifi del piso                           NO entra: Esta IP ya ha usado la prueba
+  Ana, ana+2, datos del móvil                    entra, 7 días
+
+Barrera 2: el dispositivo
+  Ana                                            entra, 7 días
+  Marta, su portátil                             entra, 7 días
+  Ana, ana+2, mismo navegador                    NO entra: Este dispositivo ya ha usado la prueba
+  Ana, ana+2, otro navegador                     entra, 7 días
+
+Barrera 3: la tarjeta
+  Ana, sin tarjeta                               pide la tarjeta
+  Ana, Visa                                      entra, 7 días
+  Ana, ana+2, otra red y otro móvil, misma Visa  NO entra: Esta tarjeta ya ha usado la prueba
+  Ana, ana+2, Mastercard                         entra, 7 días
+
+Las tres sumadas
+  Ana, semana 1                                  entra, 7 días
+  Marta, misma IP                                entra, 7 días
+  Ana, ana+2, semana 2                           pide la tarjeta
+  Ana, ana+2, semana 2, otra red                 pide la tarjeta
+  Ana, ana+2, semana 2, con la Visa              entra, 7 días
+  Ana, ana+3, semana 3, misma Visa               NO entra: Esta tarjeta ya ha usado la prueba
+  Ana, ana+3, semana 3, otro navegador           entra, 7 días
+
+Tu tabla, con las dos consultas
+  correos con +: 2
+  cuentas desde 203.0.113.7: 4
